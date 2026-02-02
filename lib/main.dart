@@ -10,6 +10,7 @@ import 'package:projet_evenements/screens/event_form_screen.dart';
 import 'package:projet_evenements/constants.dart';
 import 'package:projet_evenements/screens/Welcome/welcome_screen.dart';
 import 'package:projet_evenements/screens/main_screen.dart';
+import 'package:projet_evenements/screens/microcontroller_dashboard.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -71,6 +72,7 @@ class MyAppState extends State<MyApp> {
         '/calendar': (context) => CalendarScreen(),
         '/profile': (context) => ProfileScreen(),
         '/home': (context) => MainScreen(),
+        '/micro-dashboard': (context) => const MicrocontrollerDashboard(),
       },
     );
   }
