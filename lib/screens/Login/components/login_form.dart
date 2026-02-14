@@ -5,8 +5,15 @@ import 'package:projet_evenements/screens/Signup/signup_screen.dart';
 // ignore: unused_import
 import 'package:projet_evenements/screens/home_screen.dart';
 
-class LoginForm extends StatelessWidget {
+class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
+
+  @override
+  State<LoginForm> createState() => _LoginFormState();
+}
+
+class _LoginFormState extends State<LoginForm> {
+  bool _isPasswordVisible = false;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +26,7 @@ class LoginForm extends StatelessWidget {
             cursorColor: kPrimaryColor,
             onSaved: (email) {},
             decoration: const InputDecoration(
+              labelText: "Email",
               hintText: "Votre email",
               prefixIcon: Padding(
                 padding: EdgeInsets.all(defaultPadding),
@@ -30,44 +38,40 @@ class LoginForm extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: defaultPadding),
             child: TextFormField(
               textInputAction: TextInputAction.done,
-              obscureText: true,
+              obscureText: !_isPasswordVisible,
               cursorColor: kPrimaryColor,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
+                labelText: "Mot de passe",
                 hintText: "Votre mot de passe",
-                prefixIcon: Padding(
+                prefixIcon: const Padding(
                   padding: EdgeInsets.all(defaultPadding),
                   child: Icon(Icons.lock),
+                ),
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    _isPasswordVisible
+                        ? Icons.visibility
+                        : Icons.visibility_off,
+                    color: kPrimaryColor,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      _isPasswordVisible = !_isPasswordVisible;
+                    });
+                  },
                 ),
               ),
             ),
           ),
           const SizedBox(height: defaultPadding),
-          // ElevatedButton(
-
-          //   onPressed: () {
-          //     Navigator.push(
-          //       context,
-          //       MaterialPageRoute(
-          //         builder: (context) {
-          //           return const HomeScreen();
-          //         },
-          //       ),
-          //     );
-          //   },
-          //   child: Text(
-          //     "Login".toUpperCase(),
-          //   ),
-          // ),
           ElevatedButton(
             onPressed: () {
-              Navigator.pushReplacementNamed(
-                  context, '/home'); // Rediriger vers MainScreen
+              Navigator.pushReplacementNamed(context, '/home');
             },
             child: Text(
               "Login".toUpperCase(),
             ),
           ),
-
           const SizedBox(height: defaultPadding),
           AlreadyHaveAnAccountCheck(
             press: () {
