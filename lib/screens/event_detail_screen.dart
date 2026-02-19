@@ -32,6 +32,35 @@ class EventDetailScreenState extends State<EventDetailScreen> {
     Navigator.pop(context);
   }
 
+  void _showDeleteConfirmationDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Confirmation"),
+          content:
+              const Text("Voulez-vous vraiment supprimer cet événement ?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Annuler"),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context); // Fermer le dialogue
+                _deleteEvent(); // Appeler la suppression
+              },
+              child: const Text(
+                "Supprimer",
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   void _deleteEvent() {
     // Logique pour supprimer l'événement
     Navigator.pop(context);
@@ -117,7 +146,7 @@ class EventDetailScreenState extends State<EventDetailScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   ElevatedButton(
-                    onPressed: _deleteEvent,
+                    onPressed: _showDeleteConfirmationDialog,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red,
                       shape: RoundedRectangleBorder(
