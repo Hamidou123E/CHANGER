@@ -2,8 +2,16 @@ import 'package:flutter/material.dart';
 import '../../../components/already_have_an_account_acheck.dart';
 import 'package:projet_evenements/constants.dart';
 
-class SignUpForm extends StatelessWidget {
+class SignUpForm extends StatefulWidget {
   const SignUpForm({super.key});
+
+  @override
+  State<SignUpForm> createState() => _SignUpFormState();
+}
+
+class _SignUpFormState extends State<SignUpForm> {
+  bool _isObscure = true;
+  bool _isConfirmObscure = true;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +27,7 @@ class SignUpForm extends StatelessWidget {
               cursorColor: kPrimaryColor,
               decoration: const InputDecoration(
                 hintText: "Entrez votre prénom",
+                labelText: "Prénom",
                 prefixIcon: Padding(
                   padding: EdgeInsets.all(defaultPadding),
                   child: Icon(Icons.person),
@@ -34,6 +43,7 @@ class SignUpForm extends StatelessWidget {
               cursorColor: kPrimaryColor,
               decoration: const InputDecoration(
                 hintText: "Entrez votre nom",
+                labelText: "Nom",
                 prefixIcon: Padding(
                   padding: EdgeInsets.all(defaultPadding),
                   child: Icon(Icons.person),
@@ -49,6 +59,7 @@ class SignUpForm extends StatelessWidget {
               cursorColor: kPrimaryColor,
               decoration: const InputDecoration(
                 hintText: "Votre email",
+                labelText: "Email",
                 prefixIcon: Padding(
                   padding: EdgeInsets.all(defaultPadding),
                   child: Icon(Icons.email),
@@ -60,13 +71,28 @@ class SignUpForm extends StatelessWidget {
             // Champ Mot de passe
             TextFormField(
               textInputAction: TextInputAction.next,
-              obscureText: true,
+              obscureText: _isObscure,
               cursorColor: kPrimaryColor,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: "Votre mot de passe",
-                prefixIcon: Padding(
+                labelText: "Mot de passe",
+                prefixIcon: const Padding(
                   padding: EdgeInsets.all(defaultPadding),
                   child: Icon(Icons.lock),
+                ),
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    _isObscure ? Icons.visibility : Icons.visibility_off,
+                    color: kPrimaryColor,
+                  ),
+                  tooltip: _isObscure
+                      ? "Afficher le mot de passe"
+                      : "Masquer le mot de passe",
+                  onPressed: () {
+                    setState(() {
+                      _isObscure = !_isObscure;
+                    });
+                  },
                 ),
               ),
             ),
@@ -75,13 +101,28 @@ class SignUpForm extends StatelessWidget {
             // Champ Confirmation du mot de passe
             TextFormField(
               textInputAction: TextInputAction.done,
-              obscureText: true,
+              obscureText: _isConfirmObscure,
               cursorColor: kPrimaryColor,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: "Confirmez votre mot de passe",
-                prefixIcon: Padding(
+                labelText: "Confirmez le mot de passe",
+                prefixIcon: const Padding(
                   padding: EdgeInsets.all(defaultPadding),
                   child: Icon(Icons.lock),
+                ),
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    _isConfirmObscure ? Icons.visibility : Icons.visibility_off,
+                    color: kPrimaryColor,
+                  ),
+                  tooltip: _isConfirmObscure
+                      ? "Afficher le mot de passe"
+                      : "Masquer le mot de passe",
+                  onPressed: () {
+                    setState(() {
+                      _isConfirmObscure = !_isConfirmObscure;
+                    });
+                  },
                 ),
               ),
             ),
