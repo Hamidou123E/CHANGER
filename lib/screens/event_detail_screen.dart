@@ -33,8 +33,33 @@ class EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   void _deleteEvent() {
-    // Logique pour supprimer l'événement
-    Navigator.pop(context);
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Supprimer l'événement"),
+          content: const Text(
+              "Êtes-vous sûr de vouloir supprimer cet événement ? Cette action est irréversible."),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Annuler"),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context); // Ferme le dialogue
+                Navigator.pop(
+                    this.context); // Retourne à l'écran précédent (suppression)
+              },
+              child: const Text(
+                "Supprimer",
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -106,7 +131,7 @@ class EventDetailScreenState extends State<EventDetailScreen> {
                         _reminderEnabled = value;
                       });
                     },
-                    activeColor: const Color(0xFF004AAD),
+                    activeThumbColor: const Color(0xFF004AAD),
                   ),
                 ],
               ),
