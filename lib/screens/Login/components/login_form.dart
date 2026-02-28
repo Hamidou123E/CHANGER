@@ -58,13 +58,19 @@ class LoginForm extends StatelessWidget {
           //     "Login".toUpperCase(),
           //   ),
           // ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pushReplacementNamed(
-                  context, '/home'); // Rediriger vers MainScreen
-            },
-            child: Text(
-              "Login".toUpperCase(),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.pushReplacementNamed(
+                    context, '/home'); // Rediriger vers MainScreen
+              },
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+              ),
+              child: Text(
+                "Login".toUpperCase(),
+              ),
             ),
           ),
 
