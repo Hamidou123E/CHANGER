@@ -60,6 +60,9 @@ class HomeScreenState extends State<HomeScreen> {
                       // Bouton pour basculer le thème
 
                       IconButton(
+                        tooltip: Theme.of(context).brightness == Brightness.dark
+                            ? "Passer en mode clair"
+                            : "Passer en mode sombre",
                         icon: Icon(
                           Theme.of(context).brightness == Brightness.dark
                               ? Icons.dark_mode
