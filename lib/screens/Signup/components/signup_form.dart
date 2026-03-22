@@ -2,8 +2,16 @@ import 'package:flutter/material.dart';
 import '../../../components/already_have_an_account_acheck.dart';
 import 'package:projet_evenements/constants.dart';
 
-class SignUpForm extends StatelessWidget {
+class SignUpForm extends StatefulWidget {
   const SignUpForm({super.key});
+
+  @override
+  State<SignUpForm> createState() => _SignUpFormState();
+}
+
+class _SignUpFormState extends State<SignUpForm> {
+  bool _isPasswordVisible = false;
+  bool _isConfirmPasswordVisible = false;
 
   @override
   Widget build(BuildContext context) {
@@ -60,13 +68,27 @@ class SignUpForm extends StatelessWidget {
             // Champ Mot de passe
             TextFormField(
               textInputAction: TextInputAction.next,
-              obscureText: true,
+              obscureText: !_isPasswordVisible,
               cursorColor: kPrimaryColor,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: "Votre mot de passe",
-                prefixIcon: Padding(
+                prefixIcon: const Padding(
                   padding: EdgeInsets.all(defaultPadding),
                   child: Icon(Icons.lock),
+                ),
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                    color: kPrimaryColor,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      _isPasswordVisible = !_isPasswordVisible;
+                    });
+                  },
+                  tooltip: _isPasswordVisible
+                      ? "Masquer le mot de passe"
+                      : "Afficher le mot de passe",
                 ),
               ),
             ),
@@ -75,13 +97,29 @@ class SignUpForm extends StatelessWidget {
             // Champ Confirmation du mot de passe
             TextFormField(
               textInputAction: TextInputAction.done,
-              obscureText: true,
+              obscureText: !_isConfirmPasswordVisible,
               cursorColor: kPrimaryColor,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: "Confirmez votre mot de passe",
-                prefixIcon: Padding(
+                prefixIcon: const Padding(
                   padding: EdgeInsets.all(defaultPadding),
                   child: Icon(Icons.lock),
+                ),
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    _isConfirmPasswordVisible
+                        ? Icons.visibility
+                        : Icons.visibility_off,
+                    color: kPrimaryColor,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
+                    });
+                  },
+                  tooltip: _isConfirmPasswordVisible
+                      ? "Masquer le mot de passe"
+                      : "Afficher le mot de passe",
                 ),
               ),
             ),
