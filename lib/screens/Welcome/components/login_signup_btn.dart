@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:projet_evenements/constants.dart';
-import 'package:projet_evenements/Screens/Login/login_screen.dart';
-import 'package:projet_evenements/Screens/Signup/signup_screen.dart';
+import 'package:projet_evenements/screens/Login/login_screen.dart';
+import 'package:projet_evenements/screens/Signup/signup_screen.dart';
 
 class LoginAndSignupBtn extends StatelessWidget {
   const LoginAndSignupBtn({super.key});
