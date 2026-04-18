@@ -33,8 +33,30 @@ class EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   void _deleteEvent() {
-    // Logique pour supprimer l'événement
-    Navigator.pop(context);
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Supprimer l'événement"),
+          content:
+              const Text("Voulez-vous vraiment supprimer cet événement ?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Annuler"),
+            ),
+            TextButton(
+              onPressed: () {
+                final nav = Navigator.of(context);
+                nav.pop();
+                nav.pop();
+              },
+              child: const Text("Supprimer", style: TextStyle(color: Colors.red)),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
