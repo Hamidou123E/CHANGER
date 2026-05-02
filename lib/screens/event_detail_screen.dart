@@ -106,7 +106,7 @@ class EventDetailScreenState extends State<EventDetailScreen> {
                         _reminderEnabled = value;
                       });
                     },
-                    activeColor: const Color(0xFF004AAD),
+                    activeThumbColor: const Color(0xFF004AAD),
                   ),
                 ],
               ),
