@@ -80,7 +80,7 @@ class EventFormScreenState extends State<EventFormScreen> {
 
                 // Sélection de la catégorie (Dropdown)
                 DropdownButtonFormField<String>(
-                  value: _selectedCategory,
+                  initialValue: _selectedCategory,
                   decoration: _inputDecoration('Catégorie'),
                   items: _categories.map((category) {
                     return DropdownMenuItem<String>(
