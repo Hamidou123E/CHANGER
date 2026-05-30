@@ -1,0 +1,3 @@
+## 2025-05-15 - Password Visibility Toggle Pattern
+**Learning:** In Flutter, implementing a password visibility toggle typically requires converting a `StatelessWidget` to a `StatefulWidget`. To maintain a clean component hierarchy and minimize the PR diff (especially when under a 50-line constraint), creating a private `StatefulWidget` helper within the same file is an effective pattern. This encapsulates the UI-only state (visibility) without bloating the parent form.
+**Action:** Use private `StatefulWidget` helpers for localized UI states like password toggles or expansion panels to keep the primary form logic clean and the diff compact.

@@ -26,21 +26,7 @@ class LoginForm extends StatelessWidget {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: defaultPadding),
-            child: TextFormField(
-              textInputAction: TextInputAction.done,
-              obscureText: true,
-              cursorColor: kPrimaryColor,
-              decoration: const InputDecoration(
-                hintText: "Votre mot de passe",
-                prefixIcon: Padding(
-                  padding: EdgeInsets.all(defaultPadding),
-                  child: Icon(Icons.lock),
-                ),
-              ),
-            ),
-          ),
+          const _PasswordField(),
           const SizedBox(height: defaultPadding),
           // ElevatedButton(
 
@@ -82,6 +68,39 @@ class LoginForm extends StatelessWidget {
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _PasswordField extends StatefulWidget {
+  const _PasswordField();
+  @override
+  State<_PasswordField> createState() => _PasswordFieldState();
+}
+
+class _PasswordFieldState extends State<_PasswordField> {
+  bool _obscure = true;
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+      child: TextFormField(
+        textInputAction: TextInputAction.done,
+        obscureText: _obscure,
+        cursorColor: kPrimaryColor,
+        decoration: InputDecoration(
+          hintText: "Votre mot de passe",
+          prefixIcon: const Padding(
+            padding: EdgeInsets.all(defaultPadding),
+            child: Icon(Icons.lock),
+          ),
+          suffixIcon: IconButton(
+            icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
+            onPressed: () => setState(() => _obscure = !_obscure),
+            tooltip: _obscure ? "Afficher le mot de passe" : "Masquer le mot de passe",
+          ),
+        ),
       ),
     );
   }
