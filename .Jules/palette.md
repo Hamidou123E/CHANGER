@@ -1,0 +1,3 @@
+## 2025-01-24 - [Confirmation Dialogs & Verification]
+**Learning:** Destructive actions like event deletion should always be guarded by a confirmation dialog to prevent accidental data loss. In Flutter, implementing this requires careful context management for navigation (popping both the dialog and the screen). Furthermore, Playwright verification of Flutter Web can be unreliable due to CanvasKit rendering blank screens; functional verification is better achieved via Flutter widget tests.
+**Action:** Always include an AlertDialog for 'Delete' buttons and verify them with `testWidgets` when visual screenshots fail.
