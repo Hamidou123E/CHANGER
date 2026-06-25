@@ -1,31 +1,33 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projet_evenements/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp(
-      isDarkMode: false,
-    ));
+  testWidgets('Password visibility toggle test', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp(isDarkMode: false));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Navigate to Login Screen
+    await tester.tap(find.text('CONNEXION'));
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Find the password field using EditableText
+    final passwordFieldFinder = find.byType(EditableText).last;
+    expect(passwordFieldFinder, findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    EditableText passwordWidget = tester.widget(passwordFieldFinder);
+    expect(passwordWidget.obscureText, isTrue);
+
+    // Find and tap the visibility toggle button
+    final toggleButtonFinder = find.byTooltip('Afficher le mot de passe');
+    expect(toggleButtonFinder, findsOneWidget);
+
+    await tester.tap(toggleButtonFinder);
+    await tester.pumpAndSettle();
+
+    // Verify it is now visible
+    passwordWidget = tester.widget(passwordFieldFinder);
+    expect(passwordWidget.obscureText, isFalse);
+    expect(find.byTooltip('Masquer le mot de passe'), findsOneWidget);
   });
 }
