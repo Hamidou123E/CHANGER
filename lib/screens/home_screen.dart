@@ -66,6 +66,9 @@ class HomeScreenState extends State<HomeScreen> {
                               : Icons.light_mode,
                           color: Colors.white,
                         ),
+                        tooltip: Theme.of(context).brightness == Brightness.dark
+                            ? 'Activer le mode clair'
+                            : 'Activer le mode sombre',
                         onPressed: () {
                           final isDarkMode =
                               Theme.of(context).brightness == Brightness.dark;
